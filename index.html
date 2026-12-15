@@ -1,92 +1,32 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#061323">
-<meta name="description" content="A personal JASON-inspired voice assistant interface.">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon-192.png">
-<title>J.A.S.O.N. Assistant</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#071426"><meta name="description" content="JASON AI Assistant">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png">
+<title>JASON AI ASSISTANT</title>
 <style>
-:root{--bg:#061323;--panel:#0b2942;--cyan:#66dcff;--muted:#8ebbd2;--line:#174b6b}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% 20%,#103554 0,#061323 48%,#020812 100%);color:#e5f8ff;font-family:Arial,sans-serif;min-height:100vh;padding:16px}
-main{max-width:720px;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding:10px 0 14px}
-h1{font-size:clamp(26px,7vw,38px);letter-spacing:3px;color:var(--cyan);margin:0}.sub,.small{color:var(--muted);font-size:11px;letter-spacing:1px}.status{border:1px solid #1c8a72;color:#7dffce;padding:7px 10px;border-radius:20px;font-size:11px}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:16px 0}.panel{background:#0b2942cc;border:1px solid var(--line);border-radius:14px;padding:13px}.panel b{display:block;margin-top:5px;font-size:14px}
-.core{display:flex;flex-direction:column;align-items:center;padding:18px 0}.orb{width:190px;height:190px;border:2px solid #208fc8;border-radius:50%;display:grid;place-items:center;box-shadow:0 0 24px #168cc866,inset 0 0 24px #168cc844;position:relative}
-.orb:before,.orb:after{content:"";position:absolute;border:1px solid #57d9ff88;border-radius:50%;inset:13px;animation:spin 12s linear infinite}.orb:after{inset:27px;border-style:dashed;animation-direction:reverse;animation-duration:18s}
-@keyframes spin{to{transform:rotate(360deg)}}.orb-inner{width:125px;height:125px;border-radius:50%;background:radial-gradient(circle,#14547b,#061323 72%);border:2px solid #8be8ff;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:1;box-shadow:0 0 25px #48cfff66}
-.wave{font-size:28px;color:var(--cyan);letter-spacing:4px}.orb-label{font-size:12px;color:#a4efff;font-weight:bold;letter-spacing:2px;margin-top:8px}
-button{border:1px solid #238fbd;background:#0c3856;color:#e8faff;padding:12px 14px;border-radius:10px;font-weight:bold;cursor:pointer}
-button.primary{background:#0876a9;border-color:#42cfff}button:disabled{opacity:.45}.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;width:100%;max-width:440px;margin-top:15px}
-.chat{background:#020d19;border:1px solid var(--line);border-radius:13px;padding:14px;margin-top:12px}.reply{min-height:70px;line-height:1.5;color:#b8e9ff;white-space:pre-wrap;margin:8px 0}
-input{width:100%;padding:13px;border-radius:9px;border:1px solid var(--line);background:#071a2b;color:white;font-size:15px}
-.row{display:flex;gap:8px}.row input{flex:1;min-width:0}.row button{white-space:nowrap}
-.note{font-size:12px;color:var(--muted);line-height:1.55}.modules{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:14px}.module{background:#0b2942;border:1px solid var(--line);padding:12px;border-radius:12px}.module span{color:var(--cyan);font-size:12px}.module small{display:block;color:var(--muted);margin-top:5px}
-footer{text-align:center;color:#70cfff;font-size:10px;letter-spacing:1px;margin:20px 0 5px}
-@media(max-width:380px){body{padding:11px}.orb{width:170px;height:170px}.orb-inner{width:115px;height:115px}.row{flex-direction:column}}
-</style>
-</head>
-<body>
-<main>
-<header class="top"><div><h1>J.A.S.O.N.</h1><div class="sub">PERSONAL ASSISTANT INTERFACE</div></div><div class="status" id="status">● READY</div></header>
-<section class="grid">
- <div class="panel"><span class="small">VOICE ENGINE</span><b id="voiceState">READY</b></div>
- <div class="panel"><span class="small">APP MODE</span><b id="appMode">WEB APP</b></div>
-</section>
-<section class="core">
- <div class="orb"><div class="orb-inner"><div class="wave">〰</div><div class="orb-label" id="orbLabel">J.A.S.O.N.</div></div></div>
- <div class="small" id="hint" style="margin-top:14px">VOICE CONTROL READY</div>
- <div class="actions"><button class="primary" id="listenBtn">🎙 Speak to JASON</button><button id="stopBtn">■ Stop voice</button></div>
-</section>
-<section class="modules">
- <div class="module"><span>◉ VOICE INPUT</span><small>Browser speech recognition, when supported</small></div>
- <div class="module"><span>◉ VOICE OUTPUT</span><small>Speaks replies through your phone</small></div>
- <div class="module"><span>◉ COMMAND CENTER</span><small>Time, date, help and simple commands</small></div>
- <div class="module"><span>◉ AI CONNECTION</span><small id="aiState">Secure AI server not connected</small></div>
-</section>
-<section class="chat">
- <div class="small">JASON TERMINAL</div><div class="reply" id="reply" aria-live="polite">Good evening. I am ready. Tap Speak to JASON or type a command below.</div>
- <div class="row"><input id="command" placeholder="Type a command..." autocomplete="off"><button class="primary" id="sendBtn">Send</button></div>
- <p class="note">Try: “Hello”, “What time is it?”, “What is today's date?”, “Tell me a joke”, “Help”, or “Stop talking”.</p>
-</section>
-<p class="note">This version can speak and answer built-in commands. Live, open-ended AI needs a secure online server; an API key must never be placed inside a downloadable app. Voice recognition depends on Chrome, microphone permission and internet availability.</p>
-<footer>PERSONAL ASSISTANT CONCEPT • J.A.S.O.N. PWA</footer>
+:root{color-scheme:dark;--bg:#06101f;--panel:#0b1c32;--line:#17395b;--blue:#42b7ff;--cyan:#75e4ff;--text:#eaf7ff;--muted:#91a9bd}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#123b62 0,transparent 55%),var(--bg);color:var(--text);font:16px system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh;display:flex;justify-content:center}.app{width:min(760px,100%);min-height:100vh;display:flex;flex-direction:column;padding:18px 14px calc(14px + env(safe-area-inset-bottom));gap:14px}.top{display:flex;align-items:center;gap:12px;padding:10px 4px}.orb{width:48px;height:48px;border-radius:50%;border:1px solid var(--blue);box-shadow:0 0 22px #168bd866,inset 0 0 15px #168bd855;display:grid;place-items:center;color:var(--cyan);font-weight:800;letter-spacing:1px}.brand{font-weight:800;letter-spacing:2px;font-size:18px}.sub{font-size:11px;color:var(--muted);letter-spacing:2px}.status{margin-left:auto;color:#82e7b5;font-size:11px;border:1px solid #235b4c;padding:6px 9px;border-radius:20px}.hero{text-align:center;padding:12px 8px 4px}.hero h1{font-size:clamp(24px,6vw,34px);letter-spacing:3px;margin:4px 0;color:var(--cyan);text-shadow:0 0 18px #31baff66}.hero p{color:var(--muted);font-size:13px;margin:5px}.chat{flex:1;min-height:250px;max-height:56vh;overflow:auto;border:1px solid var(--line);background:#07182ad9;border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:12px}.msg{max-width:88%;padding:11px 13px;border-radius:14px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}.bot{align-self:flex-start;background:#102b45;border:1px solid #1c5075}.user{align-self:flex-end;background:#123e60;border:1px solid #2878a8}.hint{color:var(--muted);font-size:12px;text-align:center}.composer{display:flex;gap:8px;align-items:end;background:#0a1b30;border:1px solid var(--line);border-radius:17px;padding:9px}.composer textarea{flex:1;resize:none;max-height:110px;min-height:42px;background:transparent;color:var(--text);border:0;outline:0;font:inherit;padding:9px}.btn{border:1px solid #2679aa;background:#103d60;color:white;border-radius:12px;min-width:44px;height:44px;font-size:18px}.btn:disabled{opacity:.5}.send{background:#0879b8}.tools{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:11px;padding:0 3px}.tools button{background:none;border:0;color:var(--cyan);font:inherit;padding:8px}.note{font-size:11px;color:#8197aa;text-align:center;line-height:1.4}.typing{color:var(--cyan);font-size:12px}
+</style></head><body><main class="app">
+<header class="top"><div class="orb">J</div><div><div class="brand">JASON</div><div class="sub">PERSONAL AI ASSISTANT</div></div><div class="status" id="status">READY</div></header>
+<section class="hero"><h1>JASON AI ASSISTANT</h1><p>Your personal assistant interface</p></section>
+<section class="chat" id="chat" aria-live="polite"><div class="msg bot">Hello! I'm JASON. I’m ready to help. Type a message below. My live AI connection will work once a secure server is configured.</div></section>
+<div class="hint" id="hint">Ask a question to begin</div>
+<form class="composer" id="form"><button class="btn" type="button" id="mic" aria-label="Voice input">🎙</button><textarea id="input" rows="1" placeholder="Message JASON…" maxlength="4000"></textarea><button class="btn send" id="send" type="submit" aria-label="Send">➤</button></form>
+<div class="tools"><button id="speakToggle" type="button">🔊 Voice replies: ON</button><button id="clear" type="button">Clear chat</button></div>
+<p class="note">JASON is a developing assistant. Phone actions are not enabled in this version. Never share passwords or private codes in chat.</p>
 </main>
 <script>
-const $=id=>document.getElementById(id);
-const replyBox=$('reply'), statusEl=$('status'), voiceState=$('voiceState'), hint=$('hint'), orbLabel=$('orbLabel'), commandInput=$('command');
-const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-let recognition=null;
-function speak(text){if(!('speechSynthesis'in window))return;window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=.96;u.pitch=.92;window.speechSynthesis.speak(u);}
-function answerFor(raw){
- const q=raw.trim(),s=q.toLowerCase(); if(!q)return '';
- if(/\b(hello|hi jason|hey jason)\b/.test(s))return 'Hello. JASON is online and ready to assist.';
- if(s.includes('time'))return 'The time on your phone is '+new Date().toLocaleTimeString()+'.';
- if(s.includes('date')||s.includes('day'))return 'Today is '+new Date().toLocaleDateString(undefined,{weekday:'long',year:'numeric',month:'long',day:'numeric'})+'.';
- if(s.includes('status')||s.includes('system'))return 'The JASON interface is running. Speech output is '+('speechSynthesis'in window?'available':'not supported')+'. Speech recognition is '+(SR?'supported by this browser':'not supported by this browser')+'.';
- if(s.includes('joke'))return 'Why did the computer go to the doctor? Because it had a virus. Would you like another one?';
- if(s.includes('your name')||s.includes('who are you'))return 'I am JASON, your personal assistant interface.';
- if(s.includes('help')||s.includes('what can you do'))return 'I can tell you the time and date, report basic system status, tell a joke, and speak my replies. Full live AI chat is not connected yet.';
- if(s.includes('stop talking')||s.includes('be quiet')){window.speechSynthesis?.cancel();return 'Voice output stopped.';}
- if(s.includes('thank'))return 'You are welcome.';
- return 'I heard you say: '+q+'. I can handle the built-in commands listed below. A secure live AI connection has not been configured yet.';
+const API_URL = ""; // Add your secure backend URL here only after deploying the backend. Never put an API key here.
+const chat=document.getElementById('chat'),form=document.getElementById('form'),input=document.getElementById('input'),statusEl=document.getElementById('status'),hint=document.getElementById('hint');let voice=true,history=[];
+function bubble(text,who='bot'){const d=document.createElement('div');d.className='msg '+who;d.textContent=text;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d}
+function speak(text){if(voice&&'speechSynthesis'in window){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.rate=1; speechSynthesis.speak(u)}}
+async function sendMessage(text){bubble(text,'user');history.push({role:'user',content:text});input.value='';statusEl.textContent='THINKING';hint.textContent='JASON is working…';const waiting=bubble('Thinking…');
+try{if(!API_URL){throw new Error('NOT_CONNECTED')}const r=await fetch(API_URL.replace(/\/$/,'')+'/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:history.slice(-12)})});if(!r.ok)throw new Error('Server error '+r.status);const data=await r.json();if(!data.reply)throw new Error('Empty reply');waiting.remove();bubble(data.reply);history.push({role:'assistant',content:data.reply});speak(data.reply);statusEl.textContent='ONLINE';hint.textContent='Connected to JASON AI';}
+catch(e){waiting.remove();const msg=e.message==='NOT_CONNECTED'?'JASON’s chat screen is ready, but its live AI brain is not connected yet. The next step is to deploy the secure server.':'I could not reach the AI server. Check the connection and try again.';bubble(msg);statusEl.textContent='SETUP';hint.textContent='Live AI connection not configured';}
 }
-function respond(raw){const q=raw.trim();if(!q)return;const a=answerFor(q);replyBox.textContent='YOU: '+q+'\n\nJASON: '+a;if(!/stop talking|be quiet/i.test(q))speak(a);}
-$('sendBtn').addEventListener('click',()=>{respond(commandInput.value);commandInput.value='';});
-commandInput.addEventListener('keydown',e=>{if(e.key==='Enter'){$('sendBtn').click();}});
-$('listenBtn').addEventListener('click',()=>{
- if(!SR){replyBox.textContent='Speech recognition is not available in this browser. Please type your command instead.';voiceState.textContent='NOT SUPPORTED';return;}
- if(!recognition){recognition=new SR();recognition.lang='en-US';recognition.continuous=false;recognition.interimResults=false;
- recognition.onstart=()=>{voiceState.textContent='LISTENING';hint.textContent='LISTENING — SPEAK NOW';orbLabel.textContent='LISTENING';statusEl.textContent='● LISTENING';};
- recognition.onresult=e=>respond(e.results[0][0].transcript);
- recognition.onerror=e=>{replyBox.textContent='Microphone issue: '+e.error+'. Check Chrome microphone permission and try again.';};
- recognition.onend=()=>{voiceState.textContent='READY';hint.textContent='VOICE CONTROL READY';orbLabel.textContent='J.A.S.O.N.';statusEl.textContent='● READY';};}
- try{recognition.start();}catch(e){replyBox.textContent='Voice recognition is starting. Please wait a moment.';}
-});
-$('stopBtn').addEventListener('click',()=>{if(recognition){try{recognition.stop();}catch(e){}}if('speechSynthesis'in window)window.speechSynthesis.cancel();voiceState.textContent='READY';hint.textContent='VOICE CONTROL READY';orbLabel.textContent='J.A.S.O.N.';statusEl.textContent='● READY';});
-if(window.matchMedia('(display-mode: standalone)').matches){$('appMode').textContent='INSTALLED APP';}
-if('serviceWorker'in navigator && location.protocol.startsWith('http')){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
-</script>
-</body></html>
+form.addEventListener('submit',e=>{e.preventDefault();const t=input.value.trim();if(t)sendMessage(t)});
+document.getElementById('clear').onclick=()=>{chat.innerHTML='';history=[];bubble('Chat cleared. What would you like help with?')};document.getElementById('speakToggle').onclick=e=>{voice=!voice;e.target.textContent=voice?'🔊 Voice replies: ON':'🔇 Voice replies: OFF';if(!voice&&'speechSynthesis'in window)speechSynthesis.cancel()};
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;const mic=document.getElementById('mic');if(SR){mic.onclick=()=>{const rec=new SR();rec.lang='en-US';rec.interimResults=false;rec.onresult=e=>{input.value=e.results[0][0].transcript;input.focus()};rec.onerror=()=>{hint.textContent='Voice input was unavailable. You can type instead.'};rec.start()}}else{mic.disabled=true;mic.title='Voice input is not supported in this browser'}
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script></body></html>
