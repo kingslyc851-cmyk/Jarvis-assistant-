@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "JASON Personal Assistant",
+  "name": "JASON AI ASSISTANT",
   "short_name": "JASON",
-  "description": "A personal JASON voice assistant web app.",
+  "description": "JASON AI Assistant personal voice assistant app.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
